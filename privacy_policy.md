@@ -14,7 +14,7 @@ title: Privacy Policy — MyKidPix
 
 ## 1. Overview
 
-MyKidPix is an Android app that monitors the WhatsApp media folder on your device, uses on-device face recognition to identify photos containing your registered children, and automatically backs them up to designated Google Photos albums.
+MyKidPix is an Android app for parents and guardians. It checks the WhatsApp media folders you select and looks for photos that match the children you register. Face matching runs on your device. If you connect Google Photos, MyKidPix can back up original photos to albums in your own Google Photos account.
 
 This policy explains what data we collect, how we use it, and your rights under applicable privacy laws including GDPR and CCPA.
 
@@ -30,43 +30,35 @@ This policy explains what data we collect, how we use it, and your rights under 
 | **Children's profile photos** (the reference photo you provide when registering a child) | Source for generating face embeddings | On your device only |
 | **Photo file paths and metadata** (which files have been processed) | Tracking processing state | Encrypted on your device only |
 
-Face data is processed entirely on your device using a local AI model. It is never transmitted to any server or third party.
+MyKidPix uses face templates and profile reference photos on your device to match faces. MyKidPix does not upload those templates or reference photos as part of face matching. Original photos that you back up can contain faces; the backup routes are described below.
 
-### 2.2 Data transmitted off-device
+### 2.2 Data involved in off-device services
 
-| Data | Recipient | Purpose | Required? |
-|------|-----------|---------|-----------|
-| **Photo files** (original image bytes from WhatsApp) | Google Photos (your own account) | Backup to your personal Google Photos album | Only when you connect Google Photos and approve an upload |
-| **Google OAuth tokens** | Google (oauth2.googleapis.com) | Authenticating your Google account | Only when you sign in with Google |
-| **Google account email address** | Stored on your device only | Displaying which Google account is connected in Settings | Only when you sign in with Google |
+**Photo backups.** You can use MyKidPix without connecting Google Photos. If you connect it, MyKidPix can upload original photos to your own Google Photos albums. MyKidPix creates an album for each child, and the album title includes the name you entered for that child, so Google receives that name. You can approve uploads in the review queue. Completing missed-face identification can also queue that photo for backup, even when Auto-upload is off. If you turn on Auto-upload, matching photos can upload without review. You can also send an image to MyKidPix from Android's share menu; with Auto-upload off, that route goes to the review queue.
 
-No personal data, biometric data, or AI-generated data is ever sent off your device — only the raw photo files you choose to back up.
+**Google sign-in.** MyKidPix talks to Google to connect and authenticate your Google Photos account. It stores sign-in tokens and your connected email address on your device. It keeps the last connected email to detect a change of account when you connect again.
+
+**ML Kit metrics.** The Google ML Kit Android SDK sends technical information to Google about how its features run. This includes app and device information, a per-installation identifier, performance measurements, feature events and error codes. ML Kit processes images on your device; it does not send the images or face-analysis results to Google for recognition. Google uses the metrics to measure performance, debug, maintain and improve ML Kit, and detect misuse or abuse. See [Google's ML Kit data disclosure](https://developers.google.com/ml-kit/android-data-disclosure), [ML Kit Terms & Privacy](https://developers.google.com/ml-kit/terms) and [Google's Privacy Policy](https://policies.google.com/privacy).
 
 ---
 
 ## 3. Background Data Collection
 
-MyKidPix runs a background service that monitors your device's WhatsApp media folder even when the app is closed or not in use. This is core functionality — it allows the app to detect photos as soon as they arrive, without you needing to open the app each time.
-
-You can disable background monitoring at any time from the Home screen toggle in the app.
+When monitoring is on, MyKidPix periodically checks your selected folders, including while the app is closed. Android decides when to run these checks, so a check may not happen as soon as a photo arrives. You can turn monitoring off from the Home screen.
 
 ---
 
 ## 4. How We Use Data
 
-- **Face embeddings:** Stored locally and used only to identify whether a photo contains a registered child. They are never shared with any third party.
-- **Photo files:** Uploaded only to your own Google Photos account, under your control, when you enable the backup feature.
-- **OAuth tokens:** Used only to authenticate uploads to your Google Photos account. Stored securely on your device.
-
-We do not use your data for advertising, profiling, or any purpose other than the backup functionality described above.
+MyKidPix uses local face templates to find matching photos, Google sign-in data to connect to your Google Photos account, and the backup routes in Section 2 to store photos in your albums. Google receives the ML Kit technical metrics described in Section 2. MyKidPix does not use this information for advertising.
 
 ---
 
 ## 5. Data Sharing
 
-We do not sell, rent, or share your personal data with any third party, except:
+MyKidPix does not sell or rent personal data. It sends photos to Google Photos through the backup routes in Section 2. Google also receives the ML Kit technical metrics described there. See Google's Privacy Policy for how Google handles data it receives.
 
-- **Google Photos API:** When you connect Google Photos, photo files are uploaded to Google's servers under your Google account. This data is governed by [Google's Privacy Policy](https://policies.google.com/privacy). Our use of information received from Google APIs adheres to the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including the Limited Use requirements.
+- **Google API Services:** Our use of information received from Google APIs adheres to the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including the Limited Use requirements.
 - **Legal requirements:** We may disclose data if required by law or to protect our rights.
 
 ---
@@ -75,43 +67,17 @@ We do not sell, rent, or share your personal data with any third party, except:
 
 ### How to delete your account / disconnect Google
 
-MyKidPix authenticates via Google OAuth — your "account" in the app is your connected Google identity. To disconnect it:
+To disconnect Google Photos, open MyKidPix, go to Settings and tap **Sign out**. This clears the Google access and refresh tokens stored by MyKidPix. MyKidPix retains the last connected email on the device so it can recognize a change of account. Signing out does not delete your Google account or photos already backed up to Google Photos.
 
-1. Open MyKidPix → **Settings**
-2. Tap **Sign out**
+### How to delete local data
 
-This removes all stored OAuth tokens from your device. MyKidPix will no longer have access to your Google Photos account. Photos already uploaded to Google Photos remain in your Google account and must be managed via the Google Photos app — MyKidPix does not delete them.
-
-### How to delete all local data
-
-| What to delete | How |
-|---|---|
-| A child's face data and profile | Kids tab → long-press the child → Delete |
-| All processed photo records | Settings → Clear review queue |
-| Everything (all embeddings, profiles, records, and tokens) | Uninstall the app |
-
-Because MyKidPix does not operate any external servers, no user data is retained by the developer after uninstallation.
-
-### Data retention periods
-
-| Data | Retained until |
-|------|----------------|
-| Face embeddings and child profiles | You delete the child profile, or uninstall the app |
-| Processed photo records (file paths, processing state) | You clear the review queue, or uninstall the app |
-| Google OAuth tokens | You sign out from Settings, or uninstall the app |
-| Photos in Google Photos | Governed by your Google account settings — MyKidPix does not delete them |
+You can delete a child's local profile and stored face template from the Kids tab. In Settings, **Clear review queue** removes records for the pending items it clears. It does not erase all processing history or delete backed-up photos. Uninstalling removes MyKidPix's app-local data. It does not delete your original photos or copies already backed up to Google Photos; manage the backed-up copies in Google Photos. Google handles the retention of ML Kit metrics under its Privacy Policy. MyKidPix does not set a retention period for those metrics.
 
 ---
 
 ## 7. Your Rights (GDPR — EU/EEA Users)
 
-If you are located in the European Union or European Economic Area, you have the following rights:
-
-- **Right to access:** You can view all data stored by the app directly within the app (children profiles, processed photos).
-- **Right to deletion:** You can delete any child profile (including all associated face embeddings) from the Kids tab. You can clear the review queue and all processing records from Settings. Uninstalling the app removes all locally stored data.
-- **Right to object:** You can disable background monitoring at any time from the Home screen toggle.
-- **Right to portability:** Face embeddings are stored locally on your device and can be accessed directly via the app's database if needed.
-- **Right to withdraw consent:** You can withdraw consent at any time by disabling monitoring and deleting all child profiles. Uninstalling the app fully removes all data.
+The controls in Section 6 let you delete local profiles, clear pending review items, or disconnect Google Photos. You can turn off folder monitoring from the Home screen. These actions do not delete photos already backed up to Google Photos or metrics held by Google. Contact us using the address below to exercise applicable privacy rights or to ask about your data.
 
 To exercise any of these rights or for questions, contact: **support-mykidpix@googlegroups.com**
 
@@ -122,7 +88,7 @@ To exercise any of these rights or for questions, contact: **support-mykidpix@go
 If you are a California resident, you have the right to:
 
 - **Know** what personal information is collected about you (see Section 2 above).
-- **Delete** your personal information (see Section 7 above — all deletion options apply equally).
+- **Delete** your personal information (see the controls in Sections 6 and 7, or contact us using Section 12).
 - **Opt out of sale:** We do not sell your personal information.
 - **Non-discrimination:** We will not discriminate against you for exercising any of these rights.
 
@@ -140,9 +106,7 @@ Face recognition data about children is stored locally on the parent's device an
 
 ## 10. Security
 
-- All data stored on-device is encrypted using SQLCipher (AES-256).
-- All communications with Google's servers use HTTPS.
-- OAuth tokens are stored in the app's private storage, inaccessible to other apps.
+MyKidPix encrypts its local database. Google sign-in tokens and account preferences are kept in the app's private storage. MyKidPix uses HTTPS for its connections to Google.
 
 ---
 
