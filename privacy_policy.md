@@ -77,8 +77,10 @@ You can delete a child's local profile and stored face template from the Kids ta
 ### Data retention
 
 - **Child profiles and face templates:** until you delete the child or uninstall the app.
-- **Copies of registration photos and of images shared to MyKidPix:** until you clear the app's storage or uninstall the app.
-- **Review and processing records:** until you clear them or uninstall the app.
+- **Copies of registration photos:** until Android clears the app's cache, or you clear the app's storage or uninstall the app.
+- **Copies of images shared to MyKidPix:** until you clear the app's storage or uninstall the app.
+- **Pending review records:** until you clear the review queue or uninstall the app.
+- **Other processing records:** until you clear the app's storage or uninstall the app.
 - **Google sign-in tokens:** until you sign out or uninstall the app.
 - **ML Kit metrics:** held by Google under its Privacy Policy.
 - **Photos in Google Photos:** until you delete them in Google Photos.
