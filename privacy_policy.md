@@ -124,7 +124,7 @@ MyKidPix encrypts its local database. Google sign-in tokens and account preferen
 
 ## 11. Changes to This Policy
 
-We may update this policy from time to time. When we do, we will update the "Last updated" date at the top of this page. Continued use of the app after changes constitutes acceptance of the updated policy. For material changes, we will notify you within the app.
+We may update this policy from time to time. Changes are posted on this page, with a new "Last updated" date at the top. Continued use of the app after changes constitutes acceptance of the updated policy.
 
 ---
 
