@@ -72,14 +72,14 @@ To disconnect Google Photos, open MyKidPix, go to Settings and tap **Sign out**.
 
 ### How to delete local data
 
-You can delete a child's local profile and stored face template from the Kids tab. In Settings, **Clear review queue** removes records for the pending items it clears. It does not erase all processing history or delete backed-up photos. Uninstalling removes MyKidPix's app-local data. It does not delete your original photos or copies already backed up to Google Photos; manage the backed-up copies in Google Photos. Google handles the retention of ML Kit metrics under its Privacy Policy. MyKidPix does not set a retention period for those metrics.
+You can delete a child's local profile and stored face template from the Kids tab. In Settings, **Clear review queue** removes the pending items from the queue. Their records are kept, marked as cleared, so the app doesn't bring them back on its own. It does not erase processing history or delete backed-up photos. Uninstalling removes MyKidPix's app-local data. It does not delete your original photos or copies already backed up to Google Photos; manage the backed-up copies in Google Photos. Google handles the retention of ML Kit metrics under its Privacy Policy. MyKidPix does not set a retention period for those metrics.
 
 ### Data retention
 
 - **Child profiles and face templates:** until you delete the child or uninstall the app.
-- **Copies of registration photos:** until Android clears the app's cache, or you clear the app's storage or uninstall the app.
-- **Copies of images shared to MyKidPix:** until you clear the app's storage or uninstall the app.
-- **Pending review records:** until you clear the review queue or uninstall the app.
+- **Copies of registration photos:** until you remove the child, Android clears the app's cache, or you clear the app's storage or uninstall the app.
+- **Copies of images shared to MyKidPix:** until the image is backed up, rejected or cleared from the review queue, or every child it was shared for is removed. A copy is deleted right away if you close the share screen without sending it.
+- **Review records:** until you clear the app's storage or uninstall the app. Clearing the review queue marks pending records as cleared rather than deleting them.
 - **Other processing records:** until you clear the app's storage or uninstall the app.
 - **Google sign-in tokens:** until you sign out or uninstall the app.
 - **ML Kit metrics:** held by Google under its Privacy Policy.
@@ -118,7 +118,7 @@ Face recognition data about children is stored locally on the parent's device an
 
 ## 10. Security
 
-MyKidPix encrypts its local database, including the face templates. Google sign-in tokens and account preferences are kept in the app's private storage. MyKidPix uses HTTPS for its connections to Google.
+MyKidPix encrypts its local database, including the face templates. Google sign-in tokens and the connected email address are stored encrypted, with a key kept in the Android Keystore. Other preferences are kept in the app's private storage. MyKidPix uses HTTPS for its connections to Google.
 
 ---
 
