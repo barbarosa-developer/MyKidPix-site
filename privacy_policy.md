@@ -8,7 +8,7 @@ title: Privacy Policy — MyKidPix
 **App name:** MyKidPix  
 **Developer:** Barbarosa-Developer  
 **Contact:** support-mykidpix@googlegroups.com  
-**Last updated:** June 13, 2026
+**Last updated:** December 30, 2026
 
 ---
 
@@ -135,3 +135,4 @@ For any privacy questions, requests, or complaints:
 **Email:** support-mykidpix@googlegroups.com
 
 We aim to respond to all requests within 30 days.
+
